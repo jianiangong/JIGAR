@@ -1,0 +1,11 @@
+{
+  "wilor_root": "../external/WiLoR",
+  "hy3dshape_root": "../external/Hunyuan3D-2.1/hy3dshape",
+  "weights": "../weights/jigar",
+  "hf_home": "~/.cache/huggingface",
+  "vlm": {
+    "model": "qwen3.8-flash",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "api_key_env": "DASHSCOPE_API_KEY"
+  }
+}

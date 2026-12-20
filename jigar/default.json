@@ -1,0 +1,133 @@
+{
+  "environments": {
+    "vlm": "python3",
+    "segment": "python3",
+    "inpaint": "python3",
+    "wilor": "python3",
+    "hoi": "python3",
+    "hoi_split": "python3",
+    "align": "python3",
+    "hoi_fit": "python3",
+    "finalize": "python3"
+  },
+  "vlm": {
+    "max_workers": 1,
+    "model": "qwen3.8-flash",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "api_key_env": "DASHSCOPE_API_KEY",
+    "timeout": 60,
+    "retries": 3
+  },
+  "segment": {
+    "object_prompt_mode": "main_object",
+    "main_score_threshold": 0.5,
+    "auxiliary_score_threshold": 0.1,
+    "max_merge_gap_pixels": 10
+  },
+  "inpaint": {
+    "description_strategy": "soft",
+    "model": "diffusers/FLUX.2-dev-bnb-4bit",
+    "hf_home": "~/.cache/huggingface",
+    "steps": 28,
+    "seed": 0,
+    "guidance_scale": 100.0,
+    "crop_roi": false,
+    "full_image_mode": "roi_area_centered_square",
+    "full_model_size": 512,
+    "roi_target_area_fraction": 0.16666666666666666,
+    "cpu_offload": true,
+    "background_blur": "progressive_seam"
+  },
+  "wilor": {
+    "repo": "~/.local/share/jigar/WiLoR",
+    "batch_size": 8,
+    "rescale_factor": 2.0,
+    "det_conf": 0.3,
+    "save_overlay": true
+  },
+  "hoi_preprocess": {
+    "recipe": "none",
+    "mask_2x_path": null,
+    "roi_xywh": null
+  },
+  "hoi_reconstruct": {
+    "hf_home": "~/.cache/jigar/huggingface",
+    "hy3dshape_root": "~/src/Hunyuan3D-2.1/hy3dshape",
+    "checkpoint": "weights/jigar/jig.safetensors",
+    "u0_base": ".jigar/models/u0-261fff69fe17/u0_local.safetensors",
+    "mano_pkl": "~/.local/share/jigar/WiLoR/mano_data/MANO_RIGHT.pkl",
+    "vae_repo": "tencent/Hunyuan3D-2.1",
+    "vae_subfolder": "hunyuan3d-vae-v2-1",
+    "steps": 20,
+    "guidance_scale": 5.5,
+    "seed": 20260819,
+    "crop_mask": "union"
+  },
+  "hoi_reshape": {
+    "hf_home": "~/.cache/jigar/huggingface",
+    "hy3dshape_root": "~/src/Hunyuan3D-2.1/hy3dshape",
+    "u0_base": ".jigar/models/u0-261fff69fe17/u0_local.safetensors",
+    "split_object": "hoi_split/object.ply",
+    "vae_repo": "tencent/Hunyuan3D-2.1",
+    "vae_subfolder": "hunyuan3d-vae-v2-1",
+    "start_s": 0.35,
+    "steps": 50,
+    "guidance_scale": 5.5,
+    "seed": 20260825,
+    "cluster_pitch_mm": 0.0
+  },
+  "hoi_split": {
+    "checkpoint": "weights/jigar/split.safetensors",
+    "input_mesh": "hoi_reconstruct/union.npz",
+    "closed": false,
+    "chunk": 8192,
+    "threshold": 0.65
+  },
+  "align_inpaint": {
+    "enabled": true,
+    "fail_on_qc": false,
+    "search_translation_pixels": 128,
+    "search_angle_degrees": 6.0,
+    "crop_padding": 0.1,
+    "search_translation_step_pixels": 16,
+    "search_angle_step_degrees": 2,
+    "search_scale_min": 0.8,
+    "search_scale_max": 1.2,
+    "search_scale_step": 0.05,
+    "refine_scale_step": 0.005,
+    "scale_penalty_weight": 0.005,
+    "contour_weight": 0.15,
+    "contour_distance_pixels": 20.0,
+    "min_contour_pixels": 30,
+    "max_contour_sample_pixels": 2000,
+    "tolerance_pixels": 0
+  },
+  "hoi_fit": {
+    "device": "cpu",
+    "union_npz": "hoi_reconstruct/union.npz",
+    "field_npz": "hoi_split/field.npz",
+    "uncertain_margin": 0.0,
+    "mode": "rigid",
+    "rigid_free_scale": false,
+    "fit_hand_probability_threshold": 0.6
+  },
+  "runtime": {
+    "stage_timeout_s": 21600
+  },
+  "hoi_finalize": {
+    "output_frame": "wilor"
+  },
+  "completion_review": {
+    "enabled": true,
+    "soft_retry": false,
+    "max_workers": 1,
+    "max_image_side": 1280,
+    "context_padding": 0.5,
+    "policy": "reshape_gate"
+  },
+  "completed_segmentation": {
+    "policy": "two_round",
+    "max_extra_alignments": 2,
+    "mask_dedup_iou": 0.95
+  }
+}

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jigar"
+version = "0.1.0"
+description = "JIGAR: Joint Interaction Generation and Asset Recovery"
+requires-python = ">=3.10"
+license-files = [
+    "LICENSE",
+    "Notice",
+    "THIRD_PARTY.md",
+    "licenses/*.txt",
+    "jigar/interaction/hoi_split/vendor/point_transformer_v3/LICENSE",
+]
+dependencies = ["numpy", "Pillow", "scipy", "trimesh", "networkx", "safetensors"]
+
+[project.optional-dependencies]
+live = ["openai"]
+
+[project.scripts]
+jigar = "jigar.infer:main"
+
+[tool.setuptools.packages.find]
+include = ["jigar*"]
+
+[tool.setuptools.package-data]
+"jigar" = ["default.json", "weights.json"]
+"jigar.interaction.hoi_split" = ["*.json", "*.md", "vendor/point_transformer_v3/LICENSE"]

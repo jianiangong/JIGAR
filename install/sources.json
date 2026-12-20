@@ -1,0 +1,27 @@
+[
+  {
+    "repo": "facebookresearch/sam3",
+    "revision": "2d1cbaeac7b52ca64baf61e58973d0940ae843d0",
+    "sha256": "ded3afca9b744b7a83894b07238937d2c6a1a1acfa865eae64afe4c9514b2fee"
+  },
+  {
+    "repo": "rolpotamias/WiLoR",
+    "revision": "819369a764905a26a4e80aae04bbfa9c7e4f6512",
+    "sha256": "246c2c40033c735c9f4052be2617be28c787557f445cbce8920707fc7e623d97"
+  },
+  {
+    "repo": "Tencent-Hunyuan/Hunyuan3D-2.1",
+    "revision": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+    "sha256": "c26df8019841e8715095e680ba72907a515c101a95ad0d4c6ba0553e8b5732b6"
+  },
+  {
+    "repo": "huggingface/diffusers",
+    "revision": "25b85c1d0b18adf0271fb9f4b547aea244a889ca",
+    "sha256": "c5122725275ac92f81dba174fe2eb41e0a0cd70991c43b1480d6318ee23e40ff"
+  },
+  {
+    "repo": "mattloper/chumpy",
+    "revision": "580566eafc9ac68b2614b64d6f7aaa84eebb70da",
+    "sha256": "51253baf90c79a14d69ed4ad911da48e194a6ccad160db80dd7c6cae5e7d14cf"
+  }
+]

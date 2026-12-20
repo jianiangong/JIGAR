@@ -1,0 +1,75 @@
+{
+  "official_sha256": "6b519fc7242f78e9b5f47ea4d55668fe3d944a2d27332f4ca68d29a6ff603f5e",
+  "files": {
+    "u0.safetensors": {
+      "tensors": 420,
+      "bytes": 176382976,
+      "sha256": "261fff69fe17ec97d8ca8f4dc85a81fd75fb775fb107503bd107ee780cd101be"
+    },
+    "jig.safetensors": {
+      "tensors": 475,
+      "bytes": 182701336,
+      "sha256": "dacd7d89e4d253d8fd9de83acabf3f8574c1c31db516d26b120bc32d90be2523"
+    },
+    "split.safetensors": {
+      "tensors": 213,
+      "bytes": 17146928,
+      "sha256": "d236a51b2d1eaa7146171ec5c2290b950540efc9af37347018e9ce637f35496c"
+    }
+  },
+  "jig": {
+    "model": {
+      "render": {
+        "cross_stream_proj": true,
+        "image_slot_proj": false,
+        "lora_rank": 64,
+        "lora_targets": [
+          "to_q",
+          "to_k",
+          "to_v",
+          "out_proj"
+        ],
+        "partner_dropout": 0.1,
+        "render_proj": true,
+        "render_proj_hidden": 1024,
+        "render_tokens": 1369,
+        "slot_dropout": null,
+        "streams": [
+          "front",
+          "far"
+        ],
+        "union_ffn_adapter": true,
+        "union_ffn_bottleneck": 64
+      }
+    },
+    "capacity": {
+      "attn1_lora_rank": 0,
+      "ffn_lora_blocks": "last6",
+      "ffn_lora_rank": 16,
+      "unfreeze_union_adapter": true
+    },
+    "render": {
+      "lighting": "now",
+      "far_mode": "backface"
+    }
+  },
+  "split": {
+    "geometry": {
+      "coordinate_only": false,
+      "feature_bound": 1.8,
+      "encoder_voxel": 0.025,
+      "finest_feature_bound": null,
+      "residual_bound": 1.2
+    },
+    "structure": {
+      "width": 32,
+      "fine_k": 12,
+      "coarse_k": 8,
+      "fine_radius": 0.16,
+      "coarse_radius": 0.65,
+      "coarse_voxel": 0.2,
+      "resolution": 48,
+      "bound": 1.2
+    }
+  }
+}
