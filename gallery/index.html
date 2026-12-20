@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>JIGAR · 3D Gallery</title>
+</head>
+<body>
+  <a href="../index.html#interactive">Open the JIGAR 3D gallery</a>
+  <script>
+    // Earlier links point here with a dataset and frame number in the fragment.
+    const frame = /^#(showme|hot3d|hocap)_[0-9]{4}$/.test(location.hash);
+    location.replace("../index.html" + (frame ? location.hash : "#interactive"));
+  </script>
+</body>
+</html>

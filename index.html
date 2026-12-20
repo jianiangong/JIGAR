@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="JIGAR reconstructs a hand and the object it holds from one RGB image. Explore 90 interactive 3D reconstructions from SHOWMe, HOT3D and HO-Cap. Accepted at ICLR 2027.">
+  <title>JIGAR · Intrinsic Alignment by Generation: Monocular Hand–Object Reconstruction via Interaction Scaffolds</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="project.js"></script>
+  <script defer src="scripts/results.js"></script>
+  <script defer src="scripts/page.js"></script>
+  <script defer src="gallery/vendor/three.r128.js"></script>
+  <script defer src="gallery/catalog.js"></script>
+  <script defer src="scripts/viewer.js"></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip">Skip to main content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></symbol>
+    <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.6-6-2.2-6-4 0-2.5 4.4-4.5 10-4.5s10 2 10 4.5c0 2-3.6 4-9 4.5m2-3-3 3 3 3"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header class="bar">
+    <div class="topbar">
+      <a class="brand" href="#top" aria-label="JIGAR home">JIGAR</a>
+      <nav id="nav" aria-label="Page sections">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <a class="gallery" href="#interactive">3D Gallery</a>
+      <button id="menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+  <div class="title">
+    <h1>Intrinsic Alignment by Generation: <span class="subtitle">Monocular <span class="nowrap">Hand–Object</span> Reconstruction via Interaction Scaffolds</span></h1>
+    <p class="venue">Accepted at ICLR 2027</p>
+    <div class="authors">
+      <span>Jianian Gong<sup>1</sup></span><span>Ziyi Wang<sup>1</sup></span><span>Xinshun Wang<sup>1</sup></span><span>Tianming Xu<sup>1</sup></span><span>Bin Ren<sup>2</sup></span><br>
+      <span>Jingcai Guo<sup>3</sup></span><span>Salman Khan<sup>2</sup></span><span>Nicu Sebe<sup>4</sup></span><span>Mengyuan Liu<sup>1,*</sup></span>
+    </div>
+    <div class="affiliations">
+      <span><sup>1</sup>Peking University</span><span><sup>2</sup>Mohamed bin Zayed University of Artificial Intelligence</span>
+      <span><sup>3</sup>Hong Kong Polytechnic University</span><span><sup>4</sup>University of Trento</span>
+    </div>
+    <small class="corresponding">* Corresponding author</small>
+    <div id="resources-top"><div id="links" hidden></div></div>
+  </div>
+  <figure id="teaser">
+    <div class="stages">
+      <div class="step"><div class="space"><img src="assets/figures/input.png" alt="Image of a hand holding a spray bottle"></div><span>RGB input</span></div>
+      <div class="step"><img src="assets/figures/scaffold.webp" alt="Joint geometry"><span>Interaction scaffold</span></div>
+      <div class="step"><img src="assets/figures/partition.webp" alt="Separated surfaces"><span>Scaffold partition</span></div>
+      <div class="step"><img src="assets/figures/assets.webp" alt="Regenerated bottle and parametric hand"><span>Recovered meshes</span></div>
+    </div>
+    <figcaption><strong>JIGAR</strong> generates a shared interaction scaffold from a single RGB image, then recovers separate hand and object meshes that preserve the estimated grasp.</figcaption>
+  </figure>
+
+  <section id="abstract" class="section">
+    <h2>Abstract</h2>
+    <div class="prose">
+      <p>Monocular hand–object reconstruction ultimately requires separate hand and object assets, but their relative pose and scale are inherently joint geometric quantities. This suggests the interaction is most naturally established in a shared geometry. Existing methods either incorporate hand geometry or interaction constraints into learned reconstruction while making limited use of object-centric image-to-3D priors, or exploit pretrained image-to-3D priors while deferring hand–object placement to test-time alignment optimization. JIGAR (Joint Interaction Generation and Asset Recovery) bridges this gap: its Joint Interaction Generation (JIG) stage adapts a pretrained image-to-3D model to jointly generate hand–object geometry as an interaction scaffold, which then guides separate asset recovery through in-place object regeneration and parametric hand recovery. This preserves the hand–object configuration while allowing the prior to refine object geometry. In this way, JIGAR combines pretrained generative shape priors with intrinsic hand–object alignment without requiring test-time optimization of the hand–object relative placement. Evaluations on SHOWMe, HOT3D, and HO-Cap show that JIGAR outperforms all evaluated baselines in object and interaction reconstruction, reducing hand-aligned object Chamfer distance by 42.3–63.2% relative to the strongest evaluated baseline across the three datasets.</p>
+    </div>
+  </section>
+
+  <section id="interactive" class="section" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">Interactive 3D Gallery</h2>
+    <p class="intro">Compare each input photo with JIGAR’s AI-generated 3D reconstruction. <a class="more" href="credits.html">Image credits</a></p>
+    <div class="viewer">
+      <div id="collections" class="choices" role="group" aria-label="Browse 3D reconstructions" hidden></div>
+      <div class="model-slot">
+        <div class="viewer-main">
+          <div class="pair">
+            <button id="open-input" aria-haspopup="dialog" title="Enlarge RGB input">
+              <span class="input-bar"><strong>RGB input</strong><span class="icon"><svg aria-hidden="true"><use href="#expand"/></svg></span></span>
+              <span class="photo-frame">
+                <img id="input-photo" src="gallery/inputs/showme_0486.jpg" alt="SHOWMe 0486, a hand holding a hammer" loading="lazy">
+                <span id="input-status" hidden>Loading image…</span>
+              </span>
+            </button>
+            <div class="reconstruction">
+              <div class="viewer-tools" hidden>
+                <strong class="model-label">3D <span>reconstruction</span></strong>
+                <div id="layers" role="group" aria-label="Visible meshes">
+                  <button id="hand" aria-pressed="true">Hand</button>
+                  <button id="object" aria-pressed="true">Object</button>
+                </div>
+                <button id="home-view" class="icon" title="Reset view (R)" aria-label="Reset view" hidden><svg><use href="#reset"/></svg></button>
+                <button class="icon" id="open-model" aria-label="Enlarge 3D view" title="Enlarge 3D view" aria-haspopup="dialog">
+                  <svg><use href="#expand"/></svg>
+                </button>
+              </div>
+              <div class="stage">
+                <div id="model" role="group" aria-label="Interactive reconstruction. Drag or use arrow keys to rotate. Click to enable scroll zoom. Press R to reset." aria-describedby="hint">
+                  <img src="assets/figures/showme_0486.webp" width="986" height="986" draggable="false" alt="A blue hand holding an orange hammer" id="poster">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="view-info">
+            <button class="icon" aria-label="Previous example" id="previous"><svg class="left"><use href="#arrow"/></svg></button>
+            <a id="example" href="#showme_0486" aria-live="polite" title="Link to this reconstruction">SHOWMe <span>0486</span></a>
+            <span id="hint" role="status">Selected reconstruction</span>
+            <button class="icon" aria-label="Next example" id="next"><svg><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="picker" hidden>
+        <div id="thumbnails" role="group" aria-label="Choose a reconstruction"></div>
+        <p id="gallery-count"></p>
+      </div>
+      <noscript>Enable JavaScript to browse the 90 hand–object reconstructions.</noscript>
+    </div>
+  </section>
+
+  <section class="section" id="method">
+    <h2>Method</h2>
+    <figure class="overview">
+      <button type="button" class="diagram" data-title="JIGAR pipeline" aria-label="Enlarge the JIGAR pipeline">
+        <img loading="lazy" src="assets/figures/pipeline.png" width="2300" height="930" alt="JIGAR pipeline from image segmentation, hand estimation and inpainting to joint generation, splitting and asset recovery">
+      </button>
+      <figcaption><strong>Pipeline overview.</strong> We segment the interacting pair, estimate the hand with WiLoR and inpaint the object behind the hand. These observations guide the two stages of JIGAR. <button class="more" type="button">Enlarge figure</button></figcaption>
+    </figure>
+    <div class="method-detail">
+      <figure>
+        <button class="diagram" type="button" data-title="Joint Interaction Generation" aria-label="Enlarge the joint generation architecture">
+          <img loading="lazy" src="assets/figures/model.png" width="2300" height="1031" alt="The image and two hand renderings pass through a vision encoder. Features from corresponding patches condition the diffusion transformer.">
+        </button>
+        <figcaption>Joint generation architecture <span aria-hidden="true">·</span> <button class="more" type="button">Enlarge figure</button></figcaption>
+      </figure>
+      <div>
+        <h3>Joint Interaction Generation</h3>
+        <p>We condition Hunyuan3D-2.1 on the RGB image and two complementary hand renderings. Features from corresponding patches guide the generation of a single mesh in a shared frame.</p>
+        <h3>Asset Recovery</h3>
+        <p>We partition the scaffold and regenerate the object in place. Registering the scaffold hand to the MANO estimate transfers the object into the WiLoR camera frame.</p>
+      </div>
+    </div>
+    <p class="note"><strong>Limitations.</strong> Hidden surfaces remain uncertain and the meshes can intersect. If the inpainted view fails the quality check, we retain the object surface from the scaffold.</p>
+  </section>
+
+  <section id="results" class="section">
+    <h2>Quantitative Results</h2>
+    <p class="intro">We evaluate 500 images per dataset and report the mean over frames with valid outputs from all seven methods.</p>
+    <div class="table-wrap">
+      <div class="table-head">
+        <div class="choices" id="datasets" role="group" aria-label="Evaluation dataset">
+          <button data-key="0" aria-pressed="true">SHOWMe</button>
+          <button data-key="1" aria-pressed="false">HOT3D</button>
+          <button data-key="2" aria-pressed="false">HO-Cap</button>
+        </div>
+        <div class="choices" id="alignment" role="group" aria-label="Alignment protocol">
+          <button data-key="hand" aria-pressed="true">Hand-aligned</button>
+          <button data-key="object" aria-pressed="false">Object-aligned</button>
+        </div>
+      </div>
+      <table>
+        <caption class="sr"></caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">CD <small>(mm)</small> ↓</th><th scope="col">F@5 ↑</th><th scope="col">F@10 ↑</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="table-key"><span id="valid" aria-live="polite"></span><span><b>Best</b> and <span class="second">second best</span> in each column</span></div>
+      <p id="protocol-text"></p>
+      <p class="note">CD is symmetric L1 Chamfer distance in millimetres. F@5 and F@10 are F-scores at surface distance thresholds of 5 and 10 mm.</p>
+    </div>
+  </section>
+
+  <section class="section" id="citation">
+    <h2>Citation</h2>
+    <div class="resources">
+      <p>Accepted at ICLR 2027. <span id="pending">We will add the arXiv link and BibTeX entry when the preprint is available.</span></p>
+      <div class="bib" hidden>
+        <div><strong>BibTeX</strong><button id="copy">Copy BibTeX</button></div>
+        <pre id="bibtex"></pre>
+        <span role="status" id="copied"></span>
+      </div>
+    </div>
+  </section>
+  </main>
+  <dialog id="inspection" aria-label="Enlarged 3D reconstruction"></dialog>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-bar"><strong id="detail-title"></strong>
+      <button type="button" class="icon" id="zoom">Zoom in</button>
+      <button class="icon" id="close" aria-label="Close enlarged image" autofocus><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div id="detail-scroll"><img id="detail-image" alt=""></div>
+  </dialog>
+  <footer>
+    <a class="brand" href="#top">JIGAR</a>
+    <a href="credits.html">Credits</a>
+    <a class="inline" href="#top">Back to top <svg class="up"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>
