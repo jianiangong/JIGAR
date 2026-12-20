@@ -64,7 +64,7 @@ An existing ShapeVAE at `~/.cache/hy3dgen/tencent/Hunyuan3D-2.1/hunyuan3d-vae-v2
 
 ### JIGAR weights
 
-Use the [weight guide](WEIGHTS.md) to download and verify all three files. The public [JIGAR release](https://huggingface.co/jianiankarl/JIGAR) requires no application or individual approval. The [weight terms](https://huggingface.co/jianiankarl/JIGAR/blob/main/LICENSE) and upstream restrictions apply. The download command places the files in the default directory shown below.
+Before downloading the [JIGAR weights](https://huggingface.co/jianiankarl/JIGAR), review the [weight terms](https://huggingface.co/jianiankarl/JIGAR/blob/main/LICENSE). You must comply with the [Hunyuan3D-2.1 territorial restrictions](../licenses/Hunyuan3D-2.1-LICENSE.txt) for U0 and JIG. The [weight guide](WEIGHTS.md) explains how to download and verify all three files in the default directory shown below.
 
 ```text
 weights/jigar/

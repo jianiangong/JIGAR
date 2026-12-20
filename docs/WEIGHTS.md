@@ -22,9 +22,11 @@ See [Third-party materials](../THIRD_PARTY.md) for upstream licenses and dataset
 
 ## Download from Hugging Face
 
-Once the [JIGAR weights](https://huggingface.co/jianiankarl/JIGAR) are public, you can download them directly without a login, application or individual approval. Third-party models retain their own [access requirements](SETUP.md).
+You can download the [JIGAR weights](https://huggingface.co/jianiankarl/JIGAR) directly without a login, application or individual approval. Third-party models retain their own [access requirements](SETUP.md).
 
 Run these commands from the repository root after `conda activate jigar`. The [installer](SETUP.md) provides the Hugging Face CLI. The download includes the three files, checksums, terms and notices.
+
+> **Download restrictions.** You must comply with the [Hunyuan3D-2.1 license](../licenses/Hunyuan3D-2.1-LICENSE.txt) when downloading or using U0 and JIG. Its licensed territory excludes the **European Union, the United Kingdom and South Korea**. The command below downloads both updates as part of the full bundle.
 
 ```bash
 hf download jianiankarl/JIGAR --local-dir weights/jigar

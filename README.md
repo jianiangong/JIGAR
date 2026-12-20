@@ -32,7 +32,7 @@
 
 **JIGAR (Joint Interaction Generation and Asset Recovery)** reconstructs a hand and the object it holds from one RGB photo. The output is a pair of separate 3D meshes that share a camera frame and preserve the estimated grasp.
 
-This release covers **single-image inference**. Training data, training code and benchmark scripts are excluded. The public release of the three [JIGAR weights](https://huggingface.co/jianiankarl/JIGAR) will support direct downloads for non-commercial research without an application or individual approval. See the [weight guide](docs/WEIGHTS.md) for download instructions, territorial restrictions and verification.
+This release covers **single-image inference**. Training data, training code and benchmark scripts are excluded. The three [JIGAR weights](https://huggingface.co/jianiankarl/JIGAR) are available for direct download for non-commercial research. No login or application is required. See the [weight guide](docs/WEIGHTS.md) for instructions and checksums.
 
 ## How it works
 
@@ -60,6 +60,8 @@ The installer uses pip in the active environment to install PyTorch 2.11.0 for C
 ### 2. Prepare the models
 
 Obtain [the upstream models](docs/SETUP.md) from their providers, including Hunyuan3D-2.1, DINOv2, SAM 3, FLUX, WiLoR and MANO. The installer leaves model downloads to you.
+
+**Before downloading**, make sure you comply with the [Hunyuan3D-2.1 license](licenses/Hunyuan3D-2.1-LICENSE.txt). Its licensed territory excludes the **European Union, the United Kingdom and South Korea**. These restrictions apply to U0 and JIG, including when you download the full bundle.
 
 Follow the [download and verification steps](docs/WEIGHTS.md) to place the two JIGAR updates and the split model in `weights/jigar/` (376.23 MB total). Prepare the local model once.
 
