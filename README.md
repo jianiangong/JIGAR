@@ -18,7 +18,8 @@
 </p>
 
 <p align="center">
-  <a href="#interactive-3d-gallery">3D gallery</a> &nbsp;·&nbsp;
+  <a href="https://jianiangong.github.io/JIGAR/">Project Page</a> &nbsp;·&nbsp;
+  <a href="https://jianiangong.github.io/JIGAR/#interactive">Interactive Gallery</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
   <a href="https://huggingface.co/jianiankarl/JIGAR">Weights</a> &nbsp;·&nbsp;
   <a href="#paper-results">Paper results</a> &nbsp;·&nbsp;
@@ -125,7 +126,7 @@ After scale normalization, we rigidly align the predicted hand with the referenc
 
 ### Interactive 3D gallery
 
-The project page includes 30 selected reconstructions from each of SHOWMe, HOT3D and HO-Cap. Drag to rotate, scroll to zoom, or toggle each mesh to inspect the grasp. The gallery displays stored predictions in the browser without installing JIGAR.
+The [interactive gallery](https://jianiangong.github.io/JIGAR/#interactive) pairs each input photo with its 3D reconstruction. Explore 30 examples each from SHOWMe, HOT3D and HO-Cap in your browser. Drag to rotate, click the model to enable scroll zoom, or toggle the hand and object separately. No installation is required.
 
 ## Citation
 
