@@ -1,4 +1,4 @@
-"""Install the single-image JIGAR runtime without touching system packages."""
+"""Install and check JIGAR in an active Python 3.11 Conda environment."""
 
 import argparse
 import hashlib
@@ -8,46 +8,55 @@ import platform
 import shutil
 import subprocess
 import sys
+import sysconfig
 import tarfile
 import tempfile
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-ENV = ROOT / ".venv"
-PYTHON = ENV / "bin/python"
 CACHE = ROOT / ".jigar"
 CONFIG = ROOT / "configs/local.json"
+WHEEL_PAGES = (
+    "https://download.pytorch.org/whl/cu128/torch/",
+    "https://download.pytorch.org/whl/cu128/torchvision/",
+    "https://data.pyg.org/whl/torch-2.11.0+cu128.html",
+)
 
 
 def run(*cmd):
     subprocess.run([str(part) for part in cmd], cwd=ROOT, check=True)
 
 
-def uv_binary(offline):
-    private = CACHE / "tools/bin/uv"
-    if private.is_file():
-        return private
-    system = shutil.which("uv")
-    if system and "--torch-backend" in subprocess.check_output(
-        [system, "pip", "install", "--help"], text=True
+def check_environment():
+    prefix = os.environ.get("CONDA_PREFIX")
+    if (
+        not prefix
+        or os.environ.get("CONDA_DEFAULT_ENV") == "base"
+        or Path(prefix).resolve() != Path(sys.prefix).resolve()
+        or not (Path(prefix) / "conda-meta").is_dir()
+        or sys.version_info[:2] != (3, 11)
     ):
-        return system
+        raise RuntimeError(
+            "Use Python 3.11 from a dedicated Conda environment. "
+            "Run 'conda create -n jigar python=3.11 pip -y' once, then "
+            "'conda activate jigar' and 'python install.py'."
+        )
+
+
+def install_packages(offline):
+    pip = [sys.executable, "-m", "pip", "--disable-pip-version-check"]
+    options = ["--no-user", "--only-binary=torch,torchvision,torch-scatter,torch-cluster"]
     if offline:
-        raise RuntimeError("Install a recent uv or run once with Internet access.")
-    print("Installing uv in .jigar/tools", flush=True)
-    run(
-        sys.executable,
-        "-m",
-        "pip",
-        "install",
-        "--disable-pip-version-check",
-        "--only-binary=:all:",
-        "--target",
-        CACHE / "tools",
-        "uv==0.14.0",
-    )
-    return private
+        # Ignore any remote find-links configured for the user's normal pip runs.
+        os.environ["PIP_CONFIG_FILE"] = os.devnull
+        options.extend(["--no-index", "--find-links", CACHE / "wheels"])
+        pip.append("--isolated")
+    else:
+        for page in WHEEL_PAGES:
+            options.extend(["--find-links", page])
+    run(*pip, "install", *options, "-r", "requirements.lock")
+    run(*pip, "check")
 
 
 def verify(path, expected):
@@ -110,7 +119,7 @@ def install_source(spec, offline):
 
 def configure():
     # SAM 3 resolves its tokenizer relative to its source tree.
-    site = ENV / "lib/python3.11/site-packages"
+    site = Path(sysconfig.get_path("purelib"))
     names = ["sam3", "chumpy", "diffusers/src"]
     paths = [os.path.relpath(ROOT / "external" / name, site) for name in names]
     (site / "jigar-sources.pth").write_text("\n".join(paths) + "\n")
@@ -124,7 +133,7 @@ def configure():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--offline", action="store_true", help="Only use cached packages and source archives"
+        "--offline", action="store_true", help="Use .jigar/wheels and cached source archives only"
     )
     parser.add_argument("--check", action="store_true", help="Only test an existing installation")
     parser.add_argument("--gpu", type=int, help="Also test CUDA kernels on this GPU")
@@ -133,48 +142,28 @@ def main():
         parser.error("--gpu must be nonnegative")
     if platform.system() != "Linux" or platform.machine() != "x86_64":
         parser.error("The pinned wheels require Linux x86-64.")
-    for key in ("PYTHONPATH", "PYTHONHOME", "VIRTUAL_ENV", "CONDA_PREFIX"):
+    check_environment()
+    for key in ("PYTHONPATH", "PYTHONHOME", "PIP_TARGET", "PIP_PREFIX", "PIP_ROOT", "PIP_PYTHON"):
         os.environ.pop(key, None)
     os.environ["PYTHONNOUSERSITE"] = "1"
     if not args.check:
-        if args.offline:
-            os.environ["UV_OFFLINE"] = "1"
-        uv = uv_binary(args.offline)
-        if not PYTHON.exists():
-            if ENV.exists():
-                raise RuntimeError("Incomplete .venv found. Move it aside and retry.")
-            run(uv, "venv", "--python", "3.11", ENV)
-        run(
-            PYTHON,
-            "-c",
-            "import sys; sys.exit(0 if sys.version_info[:2]==(3,11) else 'Need a Python 3.11 .venv')",
-        )
-        # An explicit offline wheel directory already selects the matching CUDA builds.
-        local_wheels = os.environ.get("UV_NO_INDEX", "").lower() in ("1", "true")
-        backend = ["--no-index"] if local_wheels else ["--torch-backend", "cu128"]
-        run(
-            uv,
-            "pip",
-            "install",
-            "--python",
-            PYTHON,
-            *backend,
-            "-r",
-            "requirements.lock",
-        )
-        run(uv, "pip", "check", "--python", PYTHON)
+        install_packages(args.offline)
         for spec in json.loads((ROOT / "install/sources.json").read_text()):
             install_source(spec, args.offline)
         configure()
-    if not PYTHON.is_file():
-        raise RuntimeError("Run python3 install.py first.")
     if args.gpu is not None:
         os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpu)
-    run(PYTHON, "-m", "jigar.check_env", *(["--cuda"] if args.gpu is not None else []))
+    run(sys.executable, "-m", "jigar.check_env", *(["--cuda"] if args.gpu is not None else []))
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, RuntimeError, tarfile.TarError, subprocess.CalledProcessError) as exc:
+    except (
+        OSError,
+        ValueError,
+        RuntimeError,
+        tarfile.TarError,
+        subprocess.CalledProcessError,
+    ) as exc:
         sys.exit(f"JIGAR installation check failed. {exc}")

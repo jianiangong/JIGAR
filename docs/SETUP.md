@@ -4,19 +4,36 @@
 
 The installer fetches five [pinned source archives](../install/sources.json) and installs the packages in the lockfile. Review the [applicable terms](../THIRD_PARTY.md) before running it. The [Hunyuan3D-2.1 agreement](../licenses/Hunyuan3D-2.1-LICENSE.txt) limits the territory in which covered materials and outputs may be used.
 
-Use Linux x86-64 with Python 3.10 or later and either pip or a recent uv. The installer uses a local copy of uv when bootstrapping with pip. Run these commands from the source checkout. No Conda activation is necessary.
+On Linux x86-64, open a shell with Conda available. Run these commands from the repository root.
 
 ```bash
-python3 install.py --gpu 0
+conda create -n jigar python=3.11 pip -y
+conda activate jigar
+python install.py --gpu 0
 ```
 
-The installer creates a Python 3.11 virtual environment in `.venv/`, resolves the [pinned packages](../requirements.lock), verifies five [source archives](../install/sources.json) and writes [the configuration template](../configs/machine.example.json) to `configs/local.json` on first use. The model stages run sequentially as separate processes using the same interpreter. Set `--gpu` to an available GPU index to test CUDA, torchvision NMS, torch-scatter, torch-cluster and spconv. Without this flag, the installer checks imports only.
+Use a dedicated Python 3.11 environment for each checkout. You can choose a different environment name. The installer checks that `python` belongs to the active Conda environment and refuses to modify `base`. It installs the [pinned packages](../requirements.lock) with that interpreter's pip, verifies the [five source archives](../install/sources.json) and creates `configs/local.json` from the [template](../configs/machine.example.json) on first use. It registers local source paths in the environment's `jigar-sources.pth`. Rerun the installer if you move the checkout.
+
+Keep the environment active for weight preparation and inference. Run `conda activate jigar` again in each new shell. All stages use the same interpreter by default. Set `--gpu` to an available device index to test CUDA, torchvision NMS, torch-scatter, torch-cluster and spconv. Omit it to check imports without exercising GPU kernels.
 
 - The reference machine uses an RTX 4090 with 24 GiB of VRAM. Use a BF16-capable NVIDIA GPU and a driver compatible with the PyTorch 2.11.0 CUDA 12.8 binaries. The host also needs OpenGL, EGL and GLib runtime libraries. FLUX uses CPU offload and requires free system RAM.
-- The environment took about 8.1 GiB in the reference installation. Model files used at inference total about 54 GB including the assembled U0. Allow additional space for the original DiT, update files, installation caches and temporary files.
+- The Conda environment occupied about 8.7 GiB in our local installation. Model files used at inference total about 54 GB including the assembled U0. Allow additional space for the original DiT, update files, installation caches and temporary files.
 - Package downloads use PyPI, PyTorch and PyG. Source archives come from GitHub. The installer checks SHA-256 before unpacking them. Rerun the command after an interrupted download. Existing source trees with a different revision are preserved. Back up local WiLoR files before moving a checkout.
-- `python3 install.py --check --gpu 0` repeats the runtime checks without installing packages or loading checkpoints. `python3 install.py --offline` reuses local caches if uv, Python 3.11, packages and source archives are already available. A clean network install needs access to all the hosts above.
-- `pip install -e .` installs the lightweight controller only. Use the installer for inference. A working Python environment is independent of model access.
+- `python install.py --check --gpu 0` repeats the runtime checks without installing packages or loading checkpoints.
+- `python -m pip install -e .` installs the lightweight controller only. Use the installer for inference. You need separate access to the model files.
+
+### Offline installation
+
+Prepare a Python 3.11 Conda environment with pip on the target machine. On a connected Linux x86-64 machine with the same Python version, run the following in a checkout of the same revision to collect the wheels.
+
+```bash
+python -m pip wheel -r requirements.lock -w .jigar/wheels \
+  --find-links https://download.pytorch.org/whl/cu128/torch/ \
+  --find-links https://download.pytorch.org/whl/cu128/torchvision/ \
+  --find-links https://data.pyg.org/whl/torch-2.11.0+cu128.html
+```
+
+Copy `.jigar/wheels/` and the `.jigar/downloads/` source archives from an installed checkout to the same paths on the target machine. Activate the target environment and run `python install.py --offline`. Add `--gpu 0` for GPU checks. Model files are prepared separately.
 
 ## 2. Place the model files
 
@@ -59,7 +76,7 @@ weights/jigar/
 Run the following command to verify the three files and assemble the model on CPU from your authorized DiT checkpoint.
 
 ```bash
-.venv/bin/python prepare_weights.py
+python prepare_weights.py
 ```
 
 The result uses about 12.23 GB under `.jigar/models/`. Use `--official` to specify an uncached DiT file. Use `--check` to verify a completed setup. The [weight guide](WEIGHTS.md) explains the file hashes, input paths and cache controls.
@@ -69,21 +86,17 @@ The result uses about 12.23 GB under `.jigar/models/`. Use `--official` to speci
 If you have a matching image and replay file, verify the local paths without a VLM key. The repository includes neither file. Remove `--check` to run inference.
 
 ```bash
-.venv/bin/python infer.py --image demo/example.png --replay demo/response.json --check
+python infer.py --image demo/example.png --replay demo/response.json --check
 ```
 
 For a new image, configure `vlm.model`, `vlm.base_url` and `vlm.api_key_env` in `configs/local.json` for an OpenAI-compatible vision service. The example model name comes from a previous run. Choose a model available to your account. Export the named credential in your shell and keep the secret out of JSON.
 
 ```bash
-.venv/bin/python infer.py --image photo.jpg --live-vlm --check
+python infer.py --image photo.jpg --live-vlm --check
 ```
 
 This preflight checks the image, local model paths, stage inputs and credential presence. It makes no API requests. Running with `--live-vlm` without `--check` sends the photograph and completion review images to your provider. See [inference and output](../README.md) for details.
 
 ## Maintaining the environment
 
-The [direct packages](../install/requirements.in) and [source manifest](../install/sources.json) are the inputs for dependency updates. The release uses uv 0.14.0. To refresh the lock on Linux x86-64, run the following from the repository root with uv on PATH. Retest the GPU checks and one complete image after any change.
-
-```bash
-uv pip compile --python 3.11 --torch-backend cu128 --no-header --no-annotate install/requirements.in -o requirements.lock
-```
+Keep the [direct packages](../install/requirements.in) and [lockfile](../requirements.lock) in sync. The lock includes transitive dependencies. When changing PyTorch, update the matching torchvision and PyG builds and the wheel pages in [install.py](../install.py) and the offline instructions. Keep the lock free of remote URLs so offline installs use local wheels. Verify any new revisions in the [source manifest](../install/sources.json). Retest the GPU checks and one complete image after changing dependencies.

@@ -22,12 +22,12 @@ See [Third-party materials](../THIRD_PARTY.md) for upstream licenses and dataset
 
 ## Download from Hugging Face
 
-Review the [JIGAR model card](https://huggingface.co/jianiankarl/JIGAR) and weight terms. Access is currently private. Once authorized, run `.venv/bin/hf auth login` from the source root using that account. The [installer](SETUP.md) provides the CLI. Keep access tokens out of the repository.
+Review the [JIGAR model card](https://huggingface.co/jianiankarl/JIGAR) and weight terms. Access is currently private. The [installer](SETUP.md) provides the CLI in the Conda environment. Once authorized, run `conda activate jigar` and sign in with `hf auth login` using the approved account. Keep access tokens out of the repository.
 
 The model ID is `jianiankarl/JIGAR`. The [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli) places the uncompressed files, checksums and notices together in `weights/jigar/`.
 
 ```bash
-.venv/bin/hf download jianiankarl/JIGAR --local-dir weights/jigar
+hf download jianiankarl/JIGAR --local-dir weights/jigar
 (cd weights/jigar && sha256sum -c ../../docs/weights.sha256)
 ```
 
@@ -50,13 +50,13 @@ Complete the [environment and external model setup](SETUP.md). Obtain the author
 Run the preparation script once. Allow at least 12.23 GB of additional disk space for the cache. A reference CPU build peaked at 19.3 GiB of process memory. Leave additional memory for the system and inference.
 
 ```bash
-.venv/bin/python prepare_weights.py
+python prepare_weights.py
 ```
 
 The script first looks for the DiT in the configured Hugging Face cache. It then checks `$HY3DGEN_MODELS/tencent/Hunyuan3D-2.1/`, using `~/.cache/hy3dgen` as the default model root. Use an explicit path if the file is elsewhere.
 
 ```bash
-.venv/bin/python prepare_weights.py --official /path/to/hunyuan3d-dit-v2-1/model.fp16.ckpt
+python prepare_weights.py --official /path/to/hunyuan3d-dit-v2-1/model.fp16.ckpt
 ```
 
 You can set `official_dit`, `weights` and `u0_cache` in `configs/local.json`. Paths in this file are relative to the directory containing it. Use the same `--config` with preparation and inference. The optional `--weights` flag overrides input locations for preparation only. Keep the cache outside the project weight folder.
@@ -64,7 +64,7 @@ You can set `official_dit`, `weights` and `u0_cache` in `configs/local.json`. Pa
 ## Verify an installation
 
 ```bash
-.venv/bin/python prepare_weights.py --check
+python prepare_weights.py --check
 ```
 
 The [manifest](../jigar/weights.json) records the expected official and project SHA-256 digests and the required model settings. A [checksum list](weights.sha256) is also available. Preparation verifies all project files before reading any checkpoint. On first use it verifies the official DiT, builds the local model on CPU and stores it with a checksum receipt under `.jigar/models/`. A repeat run validates and reuses that cache. The check command never builds a model or requests a download. If validation fails, check the indicated file. Move a damaged cache directory aside before rebuilding.

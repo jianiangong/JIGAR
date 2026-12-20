@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 import sys
 import tarfile
 import unittest
@@ -13,6 +14,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import numpy as np
+
 from jigar.infer import settings
 from jigar.pipeline.resources import model_paths
 from jigar.vision.hand_pose.wilor import pose_crop_boxes
@@ -36,13 +38,82 @@ class Setup(unittest.TestCase):
         self.machine = json.loads(template)
         self.machine["hf_home"] = "../model cache"
         self.config.write_text(json.dumps(self.machine))
-        env = self.root / ".venv"
-        (env / "lib/python3.11/site-packages").mkdir(parents=True)
+        self.prefix = self.root / "envs" / "jigar"
+        (self.prefix / "conda-meta").mkdir(parents=True)
+        self.site = self.prefix / "lib/python3.11/site-packages"
+        self.site.mkdir(parents=True)
         override = patch.multiple(
-            install, ROOT=self.root, CACHE=self.root / ".jigar", CONFIG=self.config, ENV=env
+            install, ROOT=self.root, CACHE=self.root / ".jigar", CONFIG=self.config
         )
         override.start()
         self.addCleanup(override.stop)
+        site_path = patch.object(install.sysconfig, "get_path", return_value=str(self.site))
+        site_path.start()
+        self.addCleanup(site_path.stop)
+
+    def test_active_conda_interpreter(self):
+        with (
+            patch.dict(os.environ, CONDA_PREFIX=str(self.prefix), CONDA_DEFAULT_ENV="custom"),
+            patch.object(sys, "prefix", str(self.prefix)),
+            patch.object(sys, "version_info", (3, 11, 0)),
+        ):
+            install.check_environment()
+            for change in (
+                {"CONDA_PREFIX": ""},
+                {"CONDA_PREFIX": str(self.root)},
+                {"CONDA_DEFAULT_ENV": "base"},
+            ):
+                with (
+                    self.subTest(change=change),
+                    patch.dict(os.environ, change),
+                    self.assertRaisesRegex(RuntimeError, "conda activate"),
+                ):
+                    install.check_environment()
+            with (
+                patch.object(sys, "version_info", (3, 12, 0)),
+                self.assertRaisesRegex(RuntimeError, "Python 3.11"),
+            ):
+                install.check_environment()
+            (self.prefix / "conda-meta").rmdir()
+            with self.assertRaises(RuntimeError):
+                install.check_environment()
+
+    def test_pip_uses_active_python_and_pinned_cuda_builds(self):
+        with patch.object(install, "run") as run:
+            install.install_packages(offline=False)
+        install_cmd, check_cmd = [call.args for call in run.call_args_list]
+        for cmd in (install_cmd, check_cmd):
+            self.assertEqual(cmd[:3], (sys.executable, "-m", "pip"))
+        self.assertEqual(check_cmd[-1], "check")
+        self.assertEqual(install_cmd[-2:], ("-r", "requirements.lock"))
+        self.assertNotIn("--no-index", install_cmd)
+        for page in install.WHEEL_PAGES:
+            self.assertIn(page, install_cmd)
+
+    def test_offline_uses_only_local_wheels(self):
+        with patch.dict(os.environ, {}), patch.object(install, "run") as run:
+            install.install_packages(offline=True)
+            self.assertEqual(os.environ["PIP_CONFIG_FILE"], os.devnull)
+        cmd = run.call_args_list[0].args
+        self.assertIn("--isolated", cmd)
+        self.assertIn("--no-index", cmd)
+        self.assertEqual(cmd[cmd.index("--find-links") + 1], install.CACHE / "wheels")
+        self.assertFalse(any("://" in str(arg) for arg in cmd))
+        lock = Path(__file__).resolve().parents[1] / "requirements.lock"
+        self.assertNotIn("://", lock.read_text())
+
+    def test_check_only_skips_installation(self):
+        with (
+            patch.dict(os.environ, CONDA_PREFIX=str(self.prefix)),
+            patch.object(sys, "argv", ["install.py", "--check", "--gpu", "2"]),
+            patch.object(install, "check_environment") as check,
+            patch.object(install, "run") as run,
+        ):
+            install.main()
+            check.assert_called_once_with()
+            self.assertEqual(os.environ["CONDA_PREFIX"], str(self.prefix))
+            self.assertEqual(os.environ["CUDA_VISIBLE_DEVICES"], "2")
+            run.assert_called_once_with(sys.executable, "-m", "jigar.check_env", "--cuda")
 
     def test_one_interpreter_and_shared_cache(self):
         cfg = settings(self.config)
@@ -54,7 +125,9 @@ class Setup(unittest.TestCase):
         self.assertEqual(Path(cfg["wilor"]["repo"]), self.root / "external/WiLoR")
 
     def test_previous_machine_paths(self):
-        self.machine.update(python={"hoi": "hoi-python", "segment": "sam-python"}, flux_cache="../flux")
+        self.machine.update(
+            python={"hoi": "hoi-python", "segment": "sam-python"}, flux_cache="../flux"
+        )
         self.config.write_text(json.dumps(self.machine))
         cfg = settings(self.config)
         self.assertEqual(cfg["environments"]["align"], "sam-python")
@@ -73,6 +146,11 @@ class Setup(unittest.TestCase):
             self.config.write_text('{"keep": true}')
             install.configure()
         self.assertEqual(json.loads(self.config.read_text()), {"keep": True})
+        sources = (self.site / "jigar-sources.pth").read_text().splitlines()
+        self.assertEqual(
+            [(self.site / path).resolve() for path in sources],
+            [self.root / "external" / name for name in ("sam3", "chumpy", "diffusers/src")],
+        )
 
     def test_source_cache_and_checksums(self):
         revision = "a" * 40

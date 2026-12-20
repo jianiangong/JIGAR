@@ -51,7 +51,7 @@ def load_flux2_pipeline(torch_dtype: torch.dtype, device: str, cpu_offload: bool
         from diffusers import AutoModel, Flux2Pipeline
     except ImportError as exc:
         raise RuntimeError(
-            "Missing Flux2Pipeline. Run python3 install.py and launch with .venv/bin/python."
+            "Missing Flux2Pipeline. Activate your JIGAR Conda environment and run python install.py."
         ) from exc
 
     try:
@@ -59,7 +59,7 @@ def load_flux2_pipeline(torch_dtype: torch.dtype, device: str, cpu_offload: bool
     except ImportError as exc:
         raise RuntimeError(
             "Mistral3ForConditionalGeneration is not available. "
-            "Run python3 install.py and launch with .venv/bin/python."
+            "Activate your JIGAR Conda environment and run python install.py."
         ) from exc
 
     text_encoder = Mistral3ForConditionalGeneration.from_pretrained(

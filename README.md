@@ -45,15 +45,17 @@ If the vision model rejects the inpainted view or marks it uncertain, JIGAR keep
 
 Use a clear photo of **one right hand holding one object**. You only need the RGB image as input.
 
-### 1. Install the environment
+### 1. Set up Conda
 
-Review the [third-party terms](THIRD_PARTY.md) before installation, including the Hunyuan3D-2.1 territory restrictions. Start in the repository root on Linux x86-64 with Python 3.10+, pip or uv, and a BF16-capable NVIDIA GPU. We tested on a 24 GiB RTX 4090.
+Start in the repository root on Linux x86-64 with Conda and a BF16-capable NVIDIA GPU. Our reference GPU was a 24 GiB RTX 4090. Review the [third-party terms](THIRD_PARTY.md) before installation, including the Hunyuan3D-2.1 territory restrictions.
 
 ```bash
-python3 install.py --gpu 0
+conda create -n jigar python=3.11 pip -y
+conda activate jigar
+python install.py --gpu 0
 ```
 
-This creates `.venv` with Python 3.11 and PyTorch 2.11.0 for CUDA 12.8, prepares the upstream source trees and creates `configs/local.json`. See [Setup](docs/SETUP.md) for system requirements and cache locations.
+The installer uses pip in the active environment to install PyTorch 2.11.0 for CUDA 12.8 and the other pinned dependencies. It also prepares the upstream source trees and creates `configs/local.json`. In a new shell, run `conda activate jigar` before continuing. See [Setup](docs/SETUP.md) for system requirements, offline installation and checks.
 
 ### 2. Prepare the models
 
@@ -62,7 +64,7 @@ Obtain [the upstream models](docs/SETUP.md) from their providers, including Huny
 Follow the [download and verification steps](docs/WEIGHTS.md) to place the two JIGAR updates and the split model in `weights/jigar/` (376.23 MB total). Prepare the local model once.
 
 ```bash
-.venv/bin/python prepare_weights.py
+python prepare_weights.py
 ```
 
 Preparation verifies the files and builds a 12.23 GB local model on CPU. If the official DiT checkpoint is outside the model cache, add `--official /path/to/model.fp16.ckpt`. Repeat runs reuse the verified model.
@@ -74,8 +76,8 @@ Choose an OpenAI-compatible vision model and endpoint in `configs/local.json`. E
 **Image privacy.** The first command checks local files and the presence of the API key without sending anything. The second sends the photo and completion review images to your provider. Use images you have permission to send. API charges may apply.
 
 ```bash
-.venv/bin/python infer.py --image photo.jpg --live-vlm --check
-.venv/bin/python infer.py --image photo.jpg --live-vlm --gpu 0 --out outputs/cup
+python infer.py --image photo.jpg --live-vlm --check
+python infer.py --image photo.jpg --live-vlm --gpu 0 --out outputs/cup
 ```
 
 Use a new output directory for each run. Add `--keep-work` to retain intermediate files and logs for debugging. These can contain private images and service responses.
@@ -86,7 +88,7 @@ Use a new output directory for each run. Add `--keep-work` to retain intermediat
 Use this command with an image and its matching replay file.
 
 ```bash
-.venv/bin/python infer.py --image demo/example.png --replay demo/response.json --out outputs/replay
+python infer.py --image demo/example.png --replay demo/response.json --out outputs/replay
 ```
 
 Replay supplies the two recorded vision-model decisions. All local model stages still run. The input and both review images must match the recorded checksums. A mismatch stops the run without contacting a live service. The source package includes no input photos or replay records.
@@ -105,7 +107,7 @@ Import both PLY files into the same scene **without recentering or rescaling the
 
 Single-view reconstruction can miss hidden details. Errors in hand pose, segmentation or image completion can affect the final geometry. Contact is not guaranteed to be free of interpenetration.
 
-To run the offline unit tests, use `.venv/bin/python -m unittest discover -s tests`.
+To run the offline unit tests, use `python -m unittest discover -s tests`.
 
 ## Paper results
 
