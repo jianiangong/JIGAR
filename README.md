@@ -32,7 +32,7 @@
 
 **JIGAR (Joint Interaction Generation and Asset Recovery)** reconstructs a hand and the object it holds from one RGB photo. The output is a pair of separate 3D meshes that share a camera frame and preserve the estimated grasp.
 
-This release covers **single-image inference**. Training data, training code and benchmark scripts are excluded. The three [JIGAR weights](https://huggingface.co/jianiankarl/JIGAR) are hosted on Hugging Face. Public access is pending. See the [weight guide](docs/WEIGHTS.md) for setup and verification.
+This release covers **single-image inference**. Training data, training code and benchmark scripts are excluded. The public release of the three [JIGAR weights](https://huggingface.co/jianiankarl/JIGAR) will support direct downloads for non-commercial research without an application or individual approval. See the [weight guide](docs/WEIGHTS.md) for download instructions, territorial restrictions and verification.
 
 ## How it works
 
@@ -131,7 +131,7 @@ JIGAR has been accepted at ICLR 2027. We will add the arXiv link and BibTeX entr
 
 ## License
 
-The [MIT License](LICENSE) covers the authors’ original JIGAR source code. [Third-party materials](THIRD_PARTY.md) and the [Notice](Notice) identify components and adaptations governed by their own terms. Model weights, datasets and visual assets are outside the MIT grant.
+The [MIT License](LICENSE) covers the authors’ original JIGAR source code. The [JIGAR weight terms](https://huggingface.co/jianiankarl/JIGAR/blob/main/LICENSE) cover the project weights for non-commercial research. [Third-party materials](THIRD_PARTY.md) and the [Notice](Notice) identify components and adaptations governed by their own terms. Datasets and visual assets are outside the MIT grant.
 
 The [Hunyuan3D-2.1 agreement](licenses/Hunyuan3D-2.1-LICENSE.txt) excludes the European Union, the United Kingdom and South Korea from its licensed territory. Section 5(c) also covers outputs and results. Several required models have non-commercial terms. See the [weight guide](docs/WEIGHTS.md) for access requirements.
 

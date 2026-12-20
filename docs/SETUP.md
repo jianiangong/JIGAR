@@ -20,7 +20,7 @@ Keep the environment active for weight preparation and inference. Run `conda act
 - The Conda environment occupied about 8.7 GiB in our local installation. Model files used at inference total about 54 GB including the assembled U0. Allow additional space for the original DiT, update files, installation caches and temporary files.
 - Package downloads use PyPI, PyTorch and PyG. Source archives come from GitHub. The installer checks SHA-256 before unpacking them. Rerun the command after an interrupted download. Existing source trees with a different revision are preserved. Back up local WiLoR files before moving a checkout.
 - `python install.py --check --gpu 0` repeats the runtime checks without installing packages or loading checkpoints.
-- `python -m pip install -e .` installs the lightweight controller only. Use the installer for inference. You need separate access to the model files.
+- `python -m pip install -e .` installs the lightweight controller only. Use the installer for inference. Download the model files separately.
 
 ### Offline installation
 
@@ -64,7 +64,7 @@ An existing ShapeVAE at `~/.cache/hy3dgen/tencent/Hunyuan3D-2.1/hunyuan3d-vae-v2
 
 ### JIGAR weights
 
-Use the [weight guide](WEIGHTS.md) to download and verify all three files. The [Hugging Face download](https://huggingface.co/jianiankarl/JIGAR) places them directly in the default directory shown below. Public access is pending. The guide also covers installations from authorized local copies.
+Use the [weight guide](WEIGHTS.md) to download and verify all three files. The public [JIGAR release](https://huggingface.co/jianiankarl/JIGAR) requires no application or individual approval. The [weight terms](https://huggingface.co/jianiankarl/JIGAR/blob/main/LICENSE) and upstream restrictions apply. The download command places the files in the default directory shown below.
 
 ```text
 weights/jigar/

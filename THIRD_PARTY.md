@@ -50,7 +50,7 @@ The installer retrieves the five source repositories pinned in `install/sources.
 
 ## Project weights and visual material
 
-The U0 and JIG updates adapt Hunyuan3D-2.1. The split classifier is a separate JIGAR model. All three files require separate authorization. Public downloads and project weight distribution terms are pending.
+The U0 and JIG updates adapt Hunyuan3D-2.1 and are subject to the territorial restrictions above. The split classifier is a separate JIGAR model. The [JIGAR weight terms](https://huggingface.co/jianiankarl/JIGAR/blob/main/LICENSE) allow direct download of the published files for non-commercial research without individual approval. Upstream models remain subject to their providers’ terms.
 
 The research uses [ObMan](https://www.di.ens.fr/willow/research/obman/data/license.html), [ShapeNet](https://huggingface.co/datasets/ShapeNet/ShapeNetCore) and MANO. The paper also describes a refinement stage using [DexYCB](https://dex-ycb.github.io/). The source archive includes no training or evaluation dataset, ground truth, model checkpoint or saved service response.
 

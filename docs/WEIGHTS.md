@@ -1,6 +1,6 @@
 # Project weights
 
-The full single-image pipeline requires **all three files** below. The [MIT License](../LICENSE) covers original source code only. Public weight downloads and project distribution terms are pending. The source installer never downloads weights, accepts terms or contacts an image service.
+The full single-image pipeline requires **all three files** below. The [JIGAR weight terms](https://huggingface.co/jianiankarl/JIGAR/blob/main/LICENSE) permit non-commercial research. The [MIT License](../LICENSE) covers original source code only. The source installer never downloads weights, accepts terms or contacts an image service.
 
 | File inside `weights/jigar/` | Size | Purpose |
 | --- | ---: | --- |
@@ -14,17 +14,17 @@ The bundle contains the synthetic-training version of JIGAR, before DexYCB refin
 
 ## Weight licenses
 
-**U0 and JIG.** These updates adapt Tencent Hunyuan3D-2.1. Follow the [community agreement](../licenses/Hunyuan3D-2.1-LICENSE.txt), including its territory, acceptable use and redistribution provisions, and the [Notice](../Notice). Obtain the official DiT and ShapeVAE directly from the provider. Keep the locally assembled checkpoint private.
+**U0 and JIG.** These updates adapt Tencent Hunyuan3D-2.1. The [community agreement](../licenses/Hunyuan3D-2.1-LICENSE.txt) restricts distribution and use to its licensed territory, which excludes the **European Union, the United Kingdom and South Korea**. Follow its acceptable use and redistribution provisions and the [Notice](../Notice). Obtain the official DiT and ShapeVAE directly from the provider. Keep the locally assembled checkpoint private.
 
-**Split.** This is a separately trained JIGAR classifier. Its weights require a separate grant from the project. The [Point Transformer V3 code license](../jigar/interaction/hoi_split/vendor/point_transformer_v3/LICENSE) covers the included implementation.
+**Split.** The JIGAR weight terms also cover this independently trained classifier. The [Point Transformer V3 code license](../jigar/interaction/hoi_split/vendor/point_transformer_v3/LICENSE) covers the included implementation.
 
 See [Third-party materials](../THIRD_PARTY.md) for upstream licenses and dataset credits.
 
 ## Download from Hugging Face
 
-Review the [JIGAR model card](https://huggingface.co/jianiankarl/JIGAR) and weight terms. Access is currently private. The [installer](SETUP.md) provides the CLI in the Conda environment. Once authorized, run `conda activate jigar` and sign in with `hf auth login` using the approved account. Keep access tokens out of the repository.
+Once the [JIGAR weights](https://huggingface.co/jianiankarl/JIGAR) are public, you can download them directly without a login, application or individual approval. Third-party models retain their own [access requirements](SETUP.md).
 
-The model ID is `jianiankarl/JIGAR`. The [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli) places the uncompressed files, checksums and notices together in `weights/jigar/`.
+Run these commands from the repository root after `conda activate jigar`. The [installer](SETUP.md) provides the Hugging Face CLI. The download includes the three files, checksums, terms and notices.
 
 ```bash
 hf download jianiankarl/JIGAR --local-dir weights/jigar
@@ -35,7 +35,7 @@ Check that each line ends in `OK`. The expected hashes come from this [source re
 
 ### Already have the files?
 
-Place authorized local copies directly in `weights/jigar/`. If you received the two original ZIP archives, extract both from the source root instead. They already include the directory structure.
+Place existing local copies directly in `weights/jigar/`. If you received the two original ZIP archives, extract both from the source root instead. They already include the directory structure.
 
 ```bash
 unzip /path/to/JIGAR-updates.zip
