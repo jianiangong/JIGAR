@@ -7,14 +7,15 @@
 </p>
 
 <p align="center">
-  Jianian Gong<sup>1</sup>, Ziyi Wang<sup>1</sup>, Xinshun Wang<sup>1</sup>, Tianming Xu<sup>1</sup>,
-  Bin Ren<sup>2</sup>,<br>
-  Jingcai Guo<sup>3</sup>, Salman Khan<sup>2</sup>, Nicu Sebe<sup>4</sup>, Mengyuan Liu<sup>1</sup>
+  Jianian Gong<sup>1</sup>, Ziyi Wang<sup>1</sup>, Xinshun Wang<sup>1</sup>, Tianming Xu<sup>1</sup>,<br>
+  Bin Ren<sup>2,5</sup>, Jingcai Guo<sup>3</sup>, Salman Khan<sup>2</sup>, Nicu Sebe<sup>4</sup>, Mengyuan Liu<sup>1†</sup>
 </p>
 
 <p align="center">
-  <sup>1</sup>Peking University &nbsp; <sup>2</sup>Mohamed bin Zayed University of Artificial Intelligence<br>
-  <sup>3</sup>Hong Kong Polytechnic University &nbsp; <sup>4</sup>University of Trento
+  <sup>1</sup>State Key Laboratory of General Artificial Intelligence, Peking University, Shenzhen Graduate School<br>
+  <sup>2</sup>Mohamed bin Zayed University of Artificial Intelligence &nbsp; <sup>3</sup>Hong Kong Polytechnic University<br>
+  <sup>4</sup>University of Trento &nbsp; <sup>5</sup>École Polytechnique Fédérale de Lausanne<br>
+  <sup>†</sup> Corresponding author
 </p>
 
 <p align="center">
